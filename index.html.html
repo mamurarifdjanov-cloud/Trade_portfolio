@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081225">
+<title>Treyd Portfel — Dark Premium</title>
+<style>
+:root{
+  color-scheme:dark;--bg:#071225;--bg2:#0b1930;--card:#101f38;--card2:#132747;
+  --fg:#edf4ff;--mut:#8ea2c2;--line:#203657;--blue:#3478ff;--blue2:#1d55d9;
+  --green:#20d695;--red:#ff6478;--amber:#ffbd59;--shadow:0 14px 34px #0005;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17386b 0,transparent 48%),var(--bg);color:var(--fg);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;padding:0 16px}
+main{max-width:480px;margin:0 auto;padding:20px 0 105px;display:flex;flex-direction:column;gap:15px;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:var(--fg);background:#0b1930;border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0}
+button{cursor:pointer;transition:.18s ease}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #69a0ff;outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 2px 5px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brandmark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#3985ff,#1746c8);display:grid;place-items:center;box-shadow:0 8px 22px #2165ed55;flex:none}
+.brandmark svg{width:26px;height:26px;stroke:white;fill:none;stroke-width:2}
+.brandname{font-size:18px;font-weight:800;letter-spacing:-.4px;line-height:1.15}
+.broker{font-size:11px;color:var(--mut);margin-top:3px}
+.topright{display:flex;align-items:center;gap:7px}
+.datepill,.iconbtn{border:1px solid #29436a;background:#102344;color:#cbdcff;border-radius:99px;padding:9px 11px;font-size:11px;white-space:nowrap}
+.iconbtn{width:37px;height:37px;padding:0;display:grid;place-items:center;font-size:16px}
+.card{background:linear-gradient(145deg,#122541,#0d1c34);border:1px solid #203a60;border-radius:20px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.balance{position:relative;overflow:hidden;padding:21px 19px 18px;background:linear-gradient(115deg,#174fc9 0%,#123b9d 53%,#0b2458 100%);border:1px solid #397cff;box-shadow:0 15px 35px #0b48c044}
+.balance:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-72px;top:-75px;background:#ffffff0b;border:1px solid #ffffff12}
+.balance:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:18px;bottom:-135px;background:#ffffff0a}
+.balance-label{font-size:13px;color:#d6e5ff;font-weight:650}
+.balance-value{font-size:clamp(39px,12vw,54px);font-weight:850;letter-spacing:-2px;line-height:1.16;margin:7px 0 8px;position:relative;z-index:1}
+.balance-bottom{display:flex;align-items:center;gap:8px;color:#6af0bd;font-weight:750;font-size:15px}
+.balance-note{font-size:11px;color:#c0d5ff;margin-top:12px}
+.wallet{position:absolute;right:18px;top:45px;opacity:.18;font-size:65px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.sectionhead h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.2px}
+.section-icon{color:#69a0ff;margin-right:7px}
+.filters{display:flex;gap:4px;padding:4px;background:#09172c;border:1px solid #1b3151;border-radius:12px}
+.filters button{border:0;background:transparent;color:var(--mut);padding:7px 10px;font-size:11px;border-radius:9px}
+.filters button.active{background:linear-gradient(135deg,#3984ff,#1e5be8);color:white;box-shadow:0 4px 12px #1c5fe855}
+.chart-wrap{height:155px;position:relative}
+#chart{width:100%;height:100%;display:block;overflow:visible}
+.chart-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mut);font-size:11px;margin-top:10px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:linear-gradient(145deg,#122541,#0d1b31);border:1px solid #203758;border-radius:17px;padding:13px;min-width:0;box-shadow:0 8px 20px #0002}
+.stat-top{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:11px;font-weight:650}
+.stat-ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#1b3760;font-size:16px;flex:none}
+.stat b{display:block;font-size:22px;letter-spacing:-.6px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat small{font-size:10px;color:var(--mut)}
+.green{color:var(--green)}.red{color:var(--red)}.blue{color:#79aaff}.mut{color:var(--mut)}
+.risk{display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#0c382f,#102c35);border:1px solid #176b57;border-radius:17px;padding:14px}
+.riskicon{width:39px;height:39px;border-radius:13px;background:#0d7958;color:#d5fff0;display:grid;place-items:center;font-size:20px;flex:none}
+.risk strong{display:block;color:#6ce8b7;font-size:13px}
+.risk p{margin:2px 0 0;color:#a9cbbf;font-size:11px}
+.risk .arrow{margin-left:auto;color:#75dcb6;font-size:20px}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;justify-content:center;background:#09162bf2;backdrop-filter:blur(18px);border-top:1px solid #203453;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+nav button{flex:1;max-width:115px;border:0;background:none;color:#7186a8;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;font-size:10px}
+nav button[aria-current]{color:#6fa3ff;font-weight:800}
+nav .navico{font-size:19px;line-height:1.1}
+h2{font-size:15px;margin:0 0 11px}
+.meter{height:7px;background:#213653;border-radius:10px;overflow:hidden;margin:6px 0 13px}
+.meter i{display:block;height:100%;border-radius:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.t{padding:10px 0;border-top:1px solid var(--line)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+form .pri{grid-column:1/-1}
+.pri{background:linear-gradient(135deg,#347cff,#2054d5);border:0;color:white;font-weight:750}
+.statsgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.statsgrid b{display:block;font-size:17px;margin-top:3px}
+[hidden]{display:none!important}
+@media(min-width:520px){body{padding:0 22px}.balance{padding:24px}.chart-wrap{height:175px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top" data-tab="home">
+ <div class="brand">
+  <div class="brandmark"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 3 8-9M15 5h6v6M4 20h16"/></svg></div>
+  <div><div class="brandname">Treyd Portfel</div><div class="broker">WeMasterTrade · Trading dashboard</div></div>
+ </div>
+ <div class="topright"><div class="datepill" id="todayLabel">21.12.2026</div></div>
+</header>
+
+<section class="balance" data-tab="home">
+ <div class="wallet">▰</div>
+ <div class="balance-label">Joriy balans</div>
+ <div id="bal" class="balance-value">$5,002.03</div>
+ <div id="chg" class="balance-bottom">▲ +$2.03 (+0.04%)</div>
+ <div class="balance-note">Boshlang‘ich balans: $5,000.00</div>
+</section>
+
+<section class="card" data-tab="home">
+ <div class="sectionhead"><h2><span class="section-icon">▥</span>Balans grafigi</h2>
+  <div class="filters" id="chartFilters"><button data-range="1D" class="active">1D</button><button data-range="1W">1W</button><button data-range="1M">1M</button><button data-range="ALL">All</button></div>
+ </div>
+ <div class="chart-wrap"><svg id="chart" viewBox="0 0 320 150" preserveAspectRatio="none" role="img" aria-label="Balans o‘zgarishi grafigi"></svg></div>
+ <div class="chart-foot"><span>▶ Boshlanish: <b style="color:var(--fg)">$5,000.00</b></span><span><i class="dot"></i><span id="tradeCount">5 ta savdo</span></span></div>
+</section>
+
+<section class="stats" data-tab="home">
+ <div class="stat"><div class="stat-top"><span class="stat-ico green">↗</span>Umumiy foyda</div><b id="homeProfit" class="green">+$2.03</b><small id="homeProfitPct">+0.04% balansga nisbatan</small></div>
+ <div class="stat"><div class="stat-top"><span class="stat-ico blue">🏆</span>Win Rate</div><b id="homeWin">40.0%</b><small id="homeWinCount">2 / 5 savdo</small></div>
+ <div class="stat"><div class="stat-top"><span class="stat-ico red">↓</span>Maks. Drawdown</div><b id="homeDD" class="red">$0.00</b><small>To‘liq savdo tarixi kerak</small></div>
+ <div class="stat"><div class="stat-top"><span class="stat-ico" style="color:var(--amber)">◎</span>Profit Factor</div><b id="homePF">1.08</b><small>Yalpi foyda / yalpi zarar</small></div>
+</section>
+
+<section class="risk" data-tab="home"><div class="riskicon">✓</div><div><strong id="riskTitle">Risk nazoratida</strong><p id="riskText">Kiritilgan savdolar bo‘yicha limitlar tekshirilmoqda.</p></div><span class="arrow">›</span></section>
+
+<section class="card" data-tab="goals" hidden><h2>Trading objectives</h2><div id="lim"></div></section>
+<section class="card" data-tab="stats" hidden><h2>Statistika</h2><div class="statsgrid" id="stats"></div></section>
+<section class="card" data-tab="trades" hidden><h2>Savdo qo‘shish</h2>
+<form id="f">
+ <input id="pair" placeholder="Juftlik: XAUUSD" aria-label="Juftlik" required>
+ <select id="side" aria-label="Yo‘nalish"><option>Buy</option><option>Sell</option></select>
+ <input id="pnl" type="number" step="0.01" placeholder="Natija $ (-50)" aria-label="Natija dollarda" required>
+ <input id="date" type="date" aria-label="Sana" required>
+ <input id="lot" type="number" step="0.01" min="0" placeholder="Lot: 0.01" aria-label="Lot" required>
+ <input id="sec" type="number" min="0" placeholder="Vaqt (soniya)" aria-label="Davomiyligi soniyada">
+ <button class="pri">Saqlash</button>
+</form></section>
+<section class="card" data-tab="trades" hidden><h2>Savdolar tarixi</h2><div id="list"></div></section>
+<button id="clear" data-tab="trades" hidden>Qo‘shgan savdolarimni o‘chirish</button>
+</main>
+<nav aria-label="Menyu">
+ <button type="button" data-go="home" aria-current="page"><span class="navico">⌂</span>Bosh</button>
+ <button type="button" data-go="goals"><span class="navico">◎</span>Maqsadlar</button>
+ <button type="button" data-go="stats"><span class="navico">▥</span>Statistika</button>
+ <button type="button" data-go="trades"><span class="navico">⇄</span>Savdolar</button>
+</nav>
+<script>
+const START=5000,KEY='treyd-v2',$=id=>document.getElementById(id);
+const day=o=>{const d=new Date();d.setDate(d.getDate()-o);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const BASE={d:'2026-12-21',n:2.03,w:2,l:3,gw:26,gl:23.97,lot:.05};
+let T=[];try{T=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
+const money=n=>'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sign=n=>(n>0?'+':n<0?'−':'')+money(n);
+const cls=n=>n>0?'green':n<0?'red':'mut';
+const el=(tag,c,t)=>{const e=document.createElement(tag);if(c)e.className=c;if(t!=null)e.textContent=t;return e};
+let chartRange='1D';
+function render(){
+ T.sort((a,b)=>a.d.localeCompare(b.d));
+ const sum=a=>a.reduce((x,t)=>x+t.n,0),r2=n=>Math.round(n*100)/100;
+ const all=[BASE,...T].sort((a,b)=>a.d.localeCompare(b.d));
+ const total=r2(sum(all)),bal=START+total;
+ $('bal').textContent=(bal<0?'−':'')+money(bal);
+ $('chg').className='balance-bottom '+cls(total);
+ $('chg').textContent=(total>=0?'▲ ':'▼ ')+sign(total)+' ('+(total/START*100).toFixed(2)+'%)';
+ $('todayLabel').textContent=new Date().toLocaleDateString('uz-UZ',{day:'2-digit',month:'2-digit',year:'numeric'});
+ let series=[{d:'2026-12-21',v:START}];let running=START;
+ all.forEach(t=>{running+=t.n;series.push({d:t.d,v:running})});
+ let cutoff=chartRange==='1D'?day(0):chartRange==='1W'?day(7):chartRange==='1M'?day(30):'0000-01-01';
+ let shown=chartRange==='ALL'?series:series.filter((p,i)=>p.d>=cutoff||i===0);
+ if(shown.length<2)shown=series.slice(-2);
+ const vals=shown.map(p=>p.v),lo=Math.min(...vals),hi=Math.max(...vals),r=hi-lo||1;
+ const pts=vals.map((v,i)=>(i/(vals.length-1)*314+3).toFixed(1)+','+(132-(v-lo)/r*112).toFixed(1));
+ const poly=pts.join(' ');
+ $('chart').innerHTML=`<defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3985ff" stop-opacity=".34"/><stop offset="1" stop-color="#3985ff" stop-opacity="0"/></linearGradient></defs>
+ <g stroke="#263b5b" stroke-width="1"><path d="M3 20H317M3 57H317M3 94H317M3 132H317"/></g>
+ <polygon points="3,132 ${poly} 317,132" fill="url(#area)"/><polyline points="${poly}" fill="none" stroke="#438bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+ <circle cx="317" cy="${pts[pts.length-1].split(',')[1]}" r="4.5" fill="#438bff" stroke="#d8e8ff" stroke-width="2"/>`;
+ const W=T.filter(t=>t.n>0),L=T.filter(t=>t.n<0);
+ const nw=BASE.w+W.length,nl=BASE.l+L.length,gw=BASE.gw+sum(W),gl=BASE.gl-sum(L),count=nw+nl;
+ const winRate=count?nw/count*100:0,pf=gl?gw/gl:(gw?Infinity:0);
+ $('tradeCount').textContent=count+' ta savdo';
+ $('homeProfit').textContent=sign(total);$('homeProfit').className=cls(total);
+ $('homeProfitPct').textContent=(total>=0?'+':'')+(total/START*100).toFixed(2)+'% balansga nisbatan';
+ $('homeWin').textContent=winRate.toFixed(1)+'%';$('homeWinCount').textContent=nw+' / '+count+' savdo';
+ let peak=START,maxDD=0;let eq=START;
+ all.forEach(t=>{eq+=t.n;peak=Math.max(peak,eq);maxDD=Math.max(maxDD,peak-eq)});
+ $('homeDD').textContent='—';$('homePF').textContent=Number.isFinite(pf)?pf.toFixed(2):'∞';
+ const days={};all.forEach(t=>days[t.d]=(days[t.d]||0)+t.n);
+ const today=r2(days[day(0)]||0),dailyLoss=Math.max(0,-today),overallLoss=Math.max(0,-total);
+ const cons=total>0?Math.max(0,...Object.values(days))/total*100:0;
+ $('riskTitle').textContent=(dailyLoss<250&&overallLoss<500)?'Risk nazoratida':'Risk limitiga e’tibor bering';
+ $('riskText').textContent=`Kunlik zarar ${money(dailyLoss)} · Umumiy zarar ${money(overallLoss)}`;
+ $('lim').replaceChildren();
+ const meter=(name,pct,text,ok,color)=>{const h=el('div','row');h.append(el('span','',name),el('span',ok?'green':'red',(ok?'✓ ':'✗ ')+text));const m=el('div','meter'),i=el('i');i.style.width=Math.min(100,Math.max(0,pct))+'%';i.style.background=color;m.append(i);$('lim').append(h,m)};
+ meter('Kunlik zarar < $250',dailyLoss/250*100,money(dailyLoss),dailyLoss<250,'#ff6478');
+ meter('Umumiy zarar < $500',overallLoss/500*100,money(overallLoss),overallLoss<500,'#ff6478');
+ meter('Profit target ≥ 10%',total/500*100,(total/START*100).toFixed(2)+'%',total>=500,'#20d695');
+ meter('Consistency ≤ 30%',cons,total>0?cons.toFixed(1)+'%':'foyda yo‘q',cons>0&&cons<=30,'#20d695');
+ const prev=START+sum(all.filter(t=>t.d<day(0)));
+ const sc=T.filter(t=>t.sec!=null&&t.sec<120);
+ const stats=[
+ ['Prev balance',money(prev)],['Prev equity',money(prev)],['Average win',money(nw?gw/nw:0)],['Average loss',money(nl?gl/nl:0)],
+ ['Umumiy foyda/zarar',sign(total)],['Profit factor',Number.isFinite(pf)?pf.toFixed(2):'∞'],['Lots',(BASE.lot+T.reduce((x,t)=>x+(t.lot||0),0)).toFixed(2)],
+ ['Win rate',winRate.toFixed(1)+'%'],['Highest profit',money(Math.max(0,...W.map(t=>t.n)))],['Hedging','0'],
+ ['Scalping profit 120s',money(sum(sc.filter(t=>t.n>0)))],['Scalping P/L 120s',sign(sum(sc))],['Bugun',sign(today)],['Risk 2%',money(Math.max(0,bal*.02))]
+ ];
+ $('stats').replaceChildren(...stats.map(([a,b])=>{const d=el('div');d.append(el('span','mut',a),el('b','',b));return d}));
+ $('list').replaceChildren(...[...T].reverse().map(t=>{const d=el('div','row t'),a=el('div');a.append(el('b','',t.p),el('div','mut',t.s+' · '+t.d));d.append(a,el('b',cls(t.n),sign(t.n)));return d}));
+ const base=el('div','row t'),ba=el('div');ba.append(el('b','','WeMasterTrade boshlang‘ich holati'),el('div','mut','5 ta savdo jami · '+BASE.d));base.append(ba,el('b','green',sign(BASE.n)));$('list').append(base);
+}
+$('chartFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-range]');if(!b)return;chartRange=b.dataset.range;$('chartFilters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('date').value=day(0);
+$('f').addEventListener('submit',e=>{e.preventDefault();const n=parseFloat($('pnl').value),p=$('pair').value.trim().toUpperCase();if(!p||!isFinite(n))return;T.push({p,s:$('side').value,n,d:$('date').value,lot:parseFloat($('lot').value)||0,sec:$('sec').value===''?null:+$('sec').value});save();render();$('pair').value='';$('pnl').value='';$('lot').value='';$('sec').value=''});
+let armed=false;
+$('clear').addEventListener('click',()=>{if(!armed){armed=true;$('clear').textContent='Tasdiqlash uchun yana bosing';setTimeout(()=>{armed=false;$('clear').textContent='Qo‘shgan savdolarimni o‘chirish'},3000);return}armed=false;T=[];save();render();$('clear').textContent='Qo‘shgan savdolarimni o‘chirish'});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-go]').forEach(x=>x===b?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));document.querySelectorAll('[data-tab]').forEach(x=>x.hidden=x.dataset.tab!==b.dataset.go);scrollTo(0,0)}));
+render();
+</script>
+</body></html>
